@@ -25,10 +25,16 @@ export const auth = betterAuth({
   rateLimit: {
     enabled: true,
     storage: "database",
+    // Keys are matched against the path with the `/api/auth` base path stripped.
     customRules: {
-      "/api/auth/sign-in/email": { window: 60, max: 5 },
-      "/api/auth/sign-up/email": { window: 60, max: 3 },
-      "/api/auth/change-password": { window: 60, max: 3 },
+      "/sign-in/email": { window: 60, max: 5 },
+      "/sign-up/email": { window: 60, max: 3 },
+      "/change-password": { window: 60, max: 3 },
+      // Not a route. The longest window here sets how old a row in the shared
+      // rateLimit table must be before Better Auth prunes it, and the hourly
+      // widget and agent counters of checkRateLimit live in that table. A real
+      // path would replace that endpoint's built-in limit, so use a reserved key.
+      "/__retention-floor": { window: 3600, max: 1 },
     },
   },
   session: {
