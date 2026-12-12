@@ -30,6 +30,10 @@ export const auth = betterAuth({
       "/sign-in/email": { window: 60, max: 5 },
       "/sign-up/email": { window: 60, max: 3 },
       "/change-password": { window: 60, max: 3 },
+      // The longest window here also sets how old a row in the shared rateLimit
+      // table must be before Better Auth prunes it. The hourly widget and agent
+      // counters of checkRateLimit live in that table, so keep one hour-long rule.
+      "/send-verification-email": { window: 3600, max: 10 },
     },
   },
   session: {
