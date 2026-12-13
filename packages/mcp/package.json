@@ -1,7 +1,7 @@
 {
   "name": "@fasterfixes/mcp",
   "version": "0.0.5",
-  "description": "MCP server for Faster Fixes — lets AI agents list and manage client feedback",
+  "description": "MCP server for Faster Fixes \u2014 lets AI agents list and manage client feedback",
   "type": "module",
   "license": "MIT",
   "author": "FasterFixes <support@faster-fixes.com> (https://faster-fixes.com)",
@@ -59,7 +59,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@modelcontextprotocol/sdk": "^1.32.0",
     "zod": "^3.25.67"
   },
   "devDependencies": {
