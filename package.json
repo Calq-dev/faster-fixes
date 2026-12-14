@@ -16,11 +16,13 @@
     "version-packages": "changeset version && pnpm install --lockfile-only",
     "release": "pnpm build:packages && changeset publish"
   },
+  "dependencies": {
+    "@workspace/typescript-config": "workspace:*"
+  },
   "devDependencies": {
     "@changesets/changelog-github": "^1.0.1",
     "@changesets/cli": "^3.0.3",
     "@workspace/eslint-config": "workspace:*",
-    "@workspace/typescript-config": "workspace:*",
     "prettier": "^3.7.4",
     "publint": "^0.3.24",
     "turbo": "^2.6.3",

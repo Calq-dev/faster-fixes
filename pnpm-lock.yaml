@@ -71,6 +71,10 @@ overrides:
 importers:
 
   .:
+    dependencies:
+      '@workspace/typescript-config':
+        specifier: workspace:*
+        version: link:packages/typescript-config
     devDependencies:
       '@changesets/changelog-github':
         specifier: ^1.0.1
@@ -81,9 +85,6 @@ importers:
       '@workspace/eslint-config':
         specifier: workspace:*
         version: link:packages/eslint-config
-      '@workspace/typescript-config':
-        specifier: workspace:*
-        version: link:packages/typescript-config
       prettier:
         specifier: ^3.7.4
         version: 3.7.4
@@ -328,6 +329,9 @@ importers:
       pg:
         specifier: ^8.17.1
         version: 8.17.1
+      prisma:
+        specifier: ^7.2.0
+        version: 7.2.0(@types/node@25.0.9)(@types/react@19.2.10)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3)
     devDependencies:
       '@types/node':
         specifier: ^25.0.9
@@ -338,9 +342,6 @@ importers:
       dotenv-cli:
         specifier: ^11.0.0
         version: 11.0.0
-      prisma:
-        specifier: ^7.2.0
-        version: 7.2.0(@types/node@25.0.9)(@types/react@19.2.10)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3)
       tsx:
         specifier: ^4.21.0
         version: 4.21.0
